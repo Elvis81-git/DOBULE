@@ -139,8 +139,32 @@
         <div class="canvas-wrapper">
           <canvas id="gameCanvas" width="1200" height="800"></canvas>
           
+          <!-- Fullscreen Toggle Button -->
+          <button id="btn-fullscreen" class="btn btn-fullscreen-switch">📱 全螢幕</button>
+          
           <!-- Polarity Switch Button for Level 4 -->
           <button id="btn-polarity" class="btn btn-polarity-switch" style="display: none;">☯️ 切換磁性 (或按 Q 鍵)</button>
+          
+          <!-- Mobile Touch Controls Panel (Overlay) -->
+          <div id="mobile-controls" class="mobile-controls-overlay">
+            <div id="joystick-base" class="joystick-base">
+              <div id="joystick-knob" class="joystick-knob"></div>
+            </div>
+            
+            <div class="buttons-zone">
+              <!-- Polarity switch button for mobile -->
+              <button id="btn-mobile-polarity" class="btn-touch btn-touch-polarity" style="display: none;">
+                <span class="btn-icon">☯️</span>
+                <span class="btn-label">磁吸</span>
+              </button>
+              
+              <!-- Jump button for mobile -->
+              <button id="btn-mobile-jump" class="btn-touch btn-touch-jump">
+                <span class="btn-icon">▲</span>
+                <span class="btn-label">跳躍</span>
+              </button>
+            </div>
+          </div>
           
           <!-- Screen Shake and Overlay Effects -->
           <div id="game-overlay" class="game-overlay-screen">
@@ -148,30 +172,6 @@
               <h2 id="overlay-title">LEVEL CLEARED!</h2>
               <p id="overlay-subtitle">準備進入下一關...</p>
             </div>
-          </div>
-        </div>
-
-        <!-- Mobile Touch Controls Panel -->
-        <div id="mobile-controls" class="mobile-controls-panel">
-          <div class="joystick-zone">
-            <div id="joystick-base" class="joystick-base">
-              <div id="joystick-knob" class="joystick-knob"></div>
-            </div>
-            <div class="joystick-label">模擬搖桿</div>
-          </div>
-          
-          <div class="buttons-zone">
-            <!-- Polarity switch button for mobile -->
-            <button id="btn-mobile-polarity" class="btn-touch btn-touch-polarity" style="display: none;">
-              <span class="btn-icon">☯️</span>
-              <span class="btn-label">磁吸</span>
-            </button>
-            
-            <!-- Jump button for mobile -->
-            <button id="btn-mobile-jump" class="btn-touch btn-touch-jump">
-              <span class="btn-icon">▲</span>
-              <span class="btn-label">跳躍</span>
-            </button>
           </div>
         </div>
 

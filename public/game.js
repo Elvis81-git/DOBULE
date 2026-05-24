@@ -1445,6 +1445,34 @@ function initMobileControls() {
       socket.emit('toggle_polarity', { roomCode: currentRoomCode });
     }
   });
+
+  // Fullscreen toggle binding
+  const btnFullscreen = document.getElementById('btn-fullscreen');
+  if (btnFullscreen) {
+    btnFullscreen.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.warn(`無法進入全螢幕模式: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Sync button text based on fullscreen state
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement) {
+        btnFullscreen.textContent = '🚪 退出全螢幕';
+        btnFullscreen.style.background = 'rgba(255, 51, 102, 0.4)';
+        btnFullscreen.style.borderColor = 'var(--neon-pink)';
+      } else {
+        btnFullscreen.textContent = '📱 全螢幕';
+        btnFullscreen.style.background = 'rgba(9, 10, 15, 0.5)';
+        btnFullscreen.style.borderColor = 'var(--border-glass)';
+      }
+    });
+  }
 }
 
 // Run mobile bindings initialization
