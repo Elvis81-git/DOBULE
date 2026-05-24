@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pico Park Coop - 合作無間多人在線闖關遊戲</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="類似 PICO PARK 2 的多人在線物理合作解謎網頁遊戲。支援 2 至 8 人連線配合，通力合作通關！">
+  <meta name="keywords" content="PICO PARK, 網頁遊戲, 多人合作, 連線遊戲, 物理引擎, 闖關遊戲">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Gradients -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Main Container -->
+  <div class="app-container" id="app">
+    
+    <!-- HEADER -->
+    <header class="game-header">
+      <h1 class="logo-text">PICO<span>PARK</span><small>ONLINE</small></h1>
+    </header>
+
+    <!-- LANDING SCREEN -->
+    <section id="screen-landing" class="screen active">
+      <div class="card glass">
+        <h2>建立或加入房間</h2>
+        <p class="subtitle">最少需要 2 人，最多支援 8 人同時連線</p>
+        
+        <div class="input-group">
+          <label for="input-nickname">玩家暱稱</label>
+          <input type="text" id="input-nickname" placeholder="請輸入暱稱..." maxlength="12" autocomplete="off">
+        </div>
+
+        <div class="actions">
+          <button id="btn-create" class="btn btn-primary btn-glow">建立新房間</button>
+          
+          <div class="divider">
+            <span>或者</span>
+          </div>
+
+          <div class="join-group">
+            <input type="text" id="input-roomcode" placeholder="房間代碼 (4 位字母)" maxlength="4" autocomplete="off">
+            <button id="btn-join" class="btn btn-secondary">加入房間</button>
+          </div>
+        </div>
+
+        <div class="game-info">
+          <h3>遊戲規則與玩法：</h3>
+          <ul>
+            <li>🎮 <strong>操作方式：</strong>使用 <strong>W, A, S, D</strong> 或 <strong>方向鍵</strong> 移動，<strong>空白鍵 / W / 向上鍵</strong> 跳躍。</li>
+            <li>🔑 <strong>關卡目標：</strong>收集關卡中的<strong>黃金鑰匙</strong>，並讓<strong>所有玩家</strong>安全抵達終點門。</li>
+            <li>👥 <strong>合作機制：</strong>
+              <ul>
+                <li><strong>疊羅漢：</strong>跳到其他玩家頭上，疊起人體高塔以觸及高處的鑰匙！</li>
+                <li><strong>重力推箱：</strong>地圖上有需要多人同時推動的重物，人數不夠是推不動的喔！</li>
+                <li><strong>機關按鈕：</strong>踩在不同顏色的按鈕上來開啟對應顏色的機關門，讓夥伴通過。</li>
+              </ul>
+            </li>
+            <li>⚠️ <strong>注意事項：</strong>只要有一位玩家碰到針刺或掉落螢幕外死亡，<strong>全隊將會重置</strong>，請務必互相配合！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOBBY SCREEN -->
+    <section id="screen-lobby" class="screen">
+      <div class="card glass">
+        <div class="lobby-header">
+          <h2>房間大廳</h2>
+          <div class="room-badge">
+            房間代碼: <span id="lobby-code-display">XXXX</span>
+          </div>
+        </div>
+
+        <p class="subtitle">邀請你的朋友，使用上方的房間代碼加入此遊戲！</p>
+
+        <div class="roster-container">
+          <h3>已連線玩家 (<span id="player-count-display">0</span>/8)</h3>
+          <div id="lobby-roster" class="roster-grid">
+            <!-- Dynamic player items go here -->
+          </div>
+        </div>
+
+        <div class="lobby-actions">
+          <!-- Level Selection Dropdown for Host/Creator -->
+          <div class="input-group" style="grid-column: span 2; margin-bottom: 10px;">
+            <label for="select-level" style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">選擇起始關卡 (僅限房主/開始者)</label>
+            <select id="select-level" style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-glass); border-radius: 8px; padding: 10px 14px; color: #fff; width: 100%; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.3s;">
+              <option value="0" style="background: #121420;">關卡 1：基本跳躍與收集</option>
+              <option value="1" style="background: #121420;">關卡 2：踩踏機關與高台 (太遠會爆炸)</option>
+              <option value="2" style="background: #121420;">關卡 3：同步跳躍：地平線交響曲 (倒數20秒/電鋸)</option>
+              <option value="3" style="background: #121420;">關卡 4：磁力雙子星：正負相吸 (手動切換磁極)</option>
+              <option value="4" style="background: #121420;">關卡 5：重量級分裂：倉鼠滾輪戰車</option>
+              <option value="5" style="background: #121420;">關卡 6：間諜貓貓：不能說的秘密 (先知引導/隱形路徑)</option>
+            </select>
+          </div>
+          
+          <button id="btn-ready" class="btn btn-success">準備就緒</button>
+          <button id="btn-start" class="btn btn-primary btn-glow" disabled>開始遊戲 (0/2 已準備)</button>
+          <button id="btn-leave-lobby" class="btn btn-danger">離開房間</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME PLAY SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="game-layout">
+        
+        <!-- Game HUD -->
+        <div class="game-hud glass">
+          <div class="hud-item">
+            <span class="label">房間代碼:</span>
+            <span id="game-room-code" class="value text-cyan">XXXX</span>
+          </div>
+          <div class="hud-item">
+            <span class="label">關卡:</span>
+            <span id="game-level-display" class="value text-magenta">Level 1</span>
+          </div>
+          <div class="hud-item">
+            <span class="label">連線人數:</span>
+            <span id="game-players-count" class="value text-yellow">0/8</span>
+          </div>
+          <div class="hud-item">
+            <span id="game-key-status" class="key-indicator collected">🔑 鑰匙已收集</span>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-leave-game" class="btn btn-danger btn-sm">返回大廳</button>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="canvas-wrapper">
+          <canvas id="gameCanvas" width="1200" height="800"></canvas>
+          
+          <!-- Polarity Switch Button for Level 4 -->
+          <button id="btn-polarity" class="btn btn-polarity-switch" style="display: none;">☯️ 切換磁性 (或按 Q 鍵)</button>
+          
+          <!-- Screen Shake and Overlay Effects -->
+          <div id="game-overlay" class="game-overlay-screen">
+            <div class="overlay-content">
+              <h2 id="overlay-title">LEVEL CLEARED!</h2>
+              <p id="overlay-subtitle">準備進入下一關...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Touch Controls Panel -->
+        <div id="mobile-controls" class="mobile-controls-panel">
+          <div class="joystick-zone">
+            <div id="joystick-base" class="joystick-base">
+              <div id="joystick-knob" class="joystick-knob"></div>
+            </div>
+            <div class="joystick-label">模擬搖桿</div>
+          </div>
+          
+          <div class="buttons-zone">
+            <!-- Polarity switch button for mobile -->
+            <button id="btn-mobile-polarity" class="btn-touch btn-touch-polarity" style="display: none;">
+              <span class="btn-icon">☯️</span>
+              <span class="btn-label">磁吸</span>
+            </button>
+            
+            <!-- Jump button for mobile -->
+            <button id="btn-mobile-jump" class="btn-touch btn-touch-jump">
+              <span class="btn-icon">▲</span>
+              <span class="btn-label">跳躍</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Controls Guide -->
+        <div class="controls-helper glass">
+          <span>⌨️ 操作說明：<strong>A / D / ← / →</strong> 左右移動 | <strong>W / Space / ↑</strong> 跳躍</span>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast">提示訊息</div>
+
+  <!-- Socket.io Script -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Game Client Script -->
+  <script src="game.js"></script>
+</body>
+</html>
