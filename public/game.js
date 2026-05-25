@@ -213,7 +213,10 @@ class Particle {
 }
 
 // 2. Global State Declarations
-const socket = io();
+const socket = io({
+  transports: ['websocket']
+});
+
 const synth = new SoundSynth();
 
 let nickname = '';
